@@ -1,7 +1,7 @@
 Auto Medias Downloader
 Version 1.4
 License file
-11/10/2025
+25/01/2026
 
 *********************************************************************
 Thank you for downloading Auto Medias Downloader for Windows (v1.4).

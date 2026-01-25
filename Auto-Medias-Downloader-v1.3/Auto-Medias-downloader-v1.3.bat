@@ -404,7 +404,7 @@ powershell -Command "Write-Host '- To switch between audio and video mode, type 
 powershell -Command "Write-Host '- To download a media, copy its URL then press Enter (for example from YouTube) (format: https://www.youtube.com/watch?v=dQw4w9WgXcQ) or ID (format: dQw4w9WgXcQ)' -ForegroundColor Yellow"
 echo - To download an entire playlist, copy its URL then press Enter (format: https://www.youtube.com/playlist?list=PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t) or ID (format: PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t).
 echo.
-powershell -Command "Write-Host '## WARNING: keep in the URL **only the part before the ''ampersand'' character**, if any. Otherwise, the program may subreptitiously close without warning.' -ForegroundColor Yellow"
+echo WARNING: to ensure you download the correct media (for example video instead of playlist), it is best to only keep the part of the URL before the 'ampersand' character.
 echo.
 echo - To exit the program and go to the save folder, type "exit".
 echo - To update yt-dlp, type "update".

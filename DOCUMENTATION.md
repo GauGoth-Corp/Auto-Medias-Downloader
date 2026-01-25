@@ -35,7 +35,7 @@ When you are in the program:
 
 - To download a music, copy its URL then press Enter (for example from YouTube) (format: https://www.youtube.com/watch?v=dQw4w9WgXcQ) or ID (format: _dQw4w9WgXcQ_)
 - To download an entire playlist, copy its URL then press Enter (format: https://www.youtube.com/playlist?list=PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t) or ID (format: _PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t_).
-- <span style="color: red;">**WARNING:**</span> keep in the URL **only the part before the 'ampersand' character**, if any. Otherwise, the program may subreptitiously close without warning.</span>
+- <span style="color: red;">**WARNING:**</span> to ensure you download the correct media (for example video instead of playlist), it is best to only keep the part of the URL before the "&" character.</span>
 
 - To exit the program and go to the save folder, type **`exit`**.
 - To update yt-dlp, type **`update`**.
