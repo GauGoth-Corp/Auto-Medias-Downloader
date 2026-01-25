@@ -362,11 +362,12 @@ if "!ActualmediaType!"=="audio" (
 REM Vérifier directement si l'utilisateur n'a rien tapé
 if not defined commandAsIs (
     set "command="
-) else if "%commandAsIs%"=="" (
+) else if "!commandAsIs!"=="" (
     set "command="
 ) else (
     REM Conversion en minuscules via PowerShell avec nettoyage des espaces
-    for /f "delims=" %%a in ('echo %commandAsIs%^| powershell -Command "$input.Trim().ToLower()"') do set "command=%%a"
+    REM On passe directement la variable à PowerShell pour éviter que le & soit interprété comme séparateur de commandes
+    for /f "delims=" %%a in ('powershell -Command "'!commandAsIs!'.Trim().ToLower()"') do set "command=%%a"
 )
 
 REM Redirection selon la commande
@@ -490,6 +491,9 @@ set "configFile=%~dp0amd1.3\config.ini"
 for /f "tokens=1* delims=:" %%a in ('findstr /b "mediaType:" "%configFile%"') do (set "ActualmediaType=%%b")
 set "ActualmediaType=!ActualmediaType:~1!"
 
+REM Supprime tout ce qui suit le premier "&" dans l'URL (pour éviter les conflits avec les paramètres de playlist)
+for /f "tokens=1 delims=&" %%a in ("%commandAsIs%") do set "commandAsIs=%%a"
+
 if "!ActualmediaType!"=="audio" (
     goto :DOWNLOAD_AUDIO
 ) else if "!ActualmediaType!"=="video" (
@@ -520,6 +524,7 @@ if not exist "!ActualsavePath!" (
     goto :SAVEPATHCHOSEN_FALSE
 
 )
+
 powershell -Command "Write-Host 'Downloading audio(s)...' -ForegroundColor Yellow"
 yt-dlp -f bestaudio -x --audio-format mp3 ^
  --add-metadata ^
@@ -551,6 +556,7 @@ if not exist "!ActualsavePath!" (
     goto :SAVEPATHCHOSEN_FALSE
 
 )
+
 powershell -Command "Write-Host 'Downloading video(s)...' -ForegroundColor Yellow"
 yt-dlp -f "bestvideo[ext=mp4]+bestaudio/bestvideo+bestaudio/best[ext=mp4]/best" --merge-output-format mp4 --add-metadata --embed-thumbnail -S ext:mp4:m4a -o "!ActualsavePath!\%%(title)s.%%(ext)s" "%commandAsIs%"
 if errorlevel 1 (
