@@ -586,6 +586,13 @@ powershell -Command "(Get-Content '%configFile%') -replace 'installChecked: fals
 
 powershell -Command "Write-Host 'Checking for updates...' -ForegroundColor Green"
 yt-dlp -U
+
+if errorlevel 1 (
+    powershell -Command "Write-Host 'ERROR: Update failed. Please check your internet connection. Type help for more information.' -ForegroundColor Red"
+    echo.
+    goto :MAIN
+)
+powershell -Command "Write-Host '[Successful operation]' -ForegroundColor Green"
 echo.
 goto :MAIN
 
