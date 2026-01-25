@@ -22,7 +22,7 @@ It uses yt-dlp, an open-source command-line software which downloads medias from
 
 
 ## License
-_Copyright © 2025 GauGoth Corp. All rights reserved._
+_Copyright © 2025-2026 GauGoth Corp. All rights reserved._
 
 **You can read the License in the LICENSE.md file:
 [[LICENSE.md](LICENSE.md)]**

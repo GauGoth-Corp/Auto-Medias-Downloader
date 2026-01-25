@@ -35,10 +35,10 @@
 REM Active le delayed expansion pour permettre l'expansion des variables dans les boucles
 setlocal enabledelayedexpansion
 REM #### NOTE pour l'ensemble du programme : une variable définie au sein d'un bloc (goto) récupérée dans le fichier config.ini ou dans l'interface de sélection n'est pas accessible en dehors de ce bloc. On doit donc à chaque fois la redéfinir dans une nouvelle variable (ex: savePath, AASavePath, BBsavePath, etc.) pour pouvoir l'utiliser en dehors du bloc. (Oui c'est chiant mais c'est comme ça avec le batch)...
-title Audio Medias Downloader (v1.3.1) - GauGoth Corp.
+title Audio Medias Downloader (v1.4) - GauGoth Corp.
 
-echo Copyright (c) 2025 GauGoth Corp. All rights reserved.
-echo Welcome to Auto Medias Downloader for Windows (v1.3.1). Need help? Type 'help'!
+echo Copyright (c) 2025-2026 GauGoth Corp. All rights reserved.
+echo Welcome to Auto Medias Downloader for Windows (v1.4). Need help? Type 'help'!
 powershell -Command "Write-Host '[INFO] To switch between audio and video mode, type ""a"""/"""audio""" or """v"""/"""video""" respectively.' -ForegroundColor Yellow"
 echo.
 
@@ -451,7 +451,7 @@ echo For more information about installation and yt-dlp, read the following Redd
 echo and the official yt-dlp documentation: https://github.com/yt-dlp/yt-dlp#installation
 echo ------------------------------------------------------------------
 echo.
-echo Copyright (c) 2025 GauGoth Corp. All rights reserved.
+echo Copyright (c) 2025-2026 GauGoth Corp. All rights reserved.
 echo Visit our website to see our projects: http://gaugoth.corp.free.fr/
 echo If you have any questions or feedback, feel free to contact us. We are always happy to answer. http://gaugoth.corp.free.fr/en/credits/contact/
 echo.

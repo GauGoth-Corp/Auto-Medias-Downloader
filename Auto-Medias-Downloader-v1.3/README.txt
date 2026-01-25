@@ -1,10 +1,10 @@
 Auto Medias Downloader
-Version 1.3.1
+Version 1.4
 Readme file
 11/10/2025
 
 *********************************************************************
-Thank you for downloading Auto Medias Downloader for Windows (v1.3.1). 
+Thank you for downloading Auto Medias Downloader for Windows (v1.4). 
 
 -----------------------------
 Auto Medias Downloader is a powerful medias downloading tool. You found a music or a video that you love? This tool helps you easily to download it in the best quality possible! It can even download entire playlists.
@@ -86,6 +86,6 @@ For more information about installation and yt-dlp, read the following Reddit po
 and the official yt-dlp documentation: https://github.com/yt-dlp/yt-dlp#installation
 ------------------------------------------------------------------
 
-Copyright (c) 2025 GauGoth Corp. All rights reserved.
+Copyright (c) 2025-2026 GauGoth Corp. All rights reserved.
 Visit our website to see our projects: http://gaugoth.corp.free.fr/
 If you have any questions or feedback, feel free to contact us. We are always happy to answer. http://gaugoth.corp.free.fr/en/credits/contact/

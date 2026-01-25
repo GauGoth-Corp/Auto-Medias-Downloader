@@ -1,5 +1,5 @@
 # Auto Medias Downloader
-<i>Version 1.3.1<br/>
+<i>Version 1.4<br/>
 **Documentation file**<br/>
 11/10/2025</i>
 
@@ -82,7 +82,7 @@ and the official yt-dlp documentation: https://github.com/yt-dlp/yt-dlp#installa
 
 ------------------------------------------------------------------
 
-_Copyright © 2025 GauGoth Corp. All rights reserved._
+_Copyright © 2025-2026 GauGoth Corp. All rights reserved._
 
 Visit our website to see our projects: http://gaugoth.corp.free.fr/
 
