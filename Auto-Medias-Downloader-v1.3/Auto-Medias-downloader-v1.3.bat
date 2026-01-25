@@ -331,7 +331,11 @@ for /f "tokens=1* delims=:" %%a in ('findstr /b "installChecked:" "%configFile%"
 REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
 set "installChecked=!installChecked:~1!"
 
-if "!installChecked!" == "false" goto :UPDATES_CHECK
+if "!installChecked!" == "false" ( 
+    powershell -Command "Write-Host 'This program needs to check for updates before first use.' -ForegroundColor Yellow"
+    goto :UPDATES_CHECK 
+
+)
 
 
 set "installError=false"
@@ -522,7 +526,7 @@ yt-dlp -f bestaudio -x --audio-format mp3 ^
  --embed-thumbnail ^
  -o "!ActualsavePath!\%%(title)s.%%(ext)s" "%commandAsIs%"
 if errorlevel 1 (
-    powershell -Command "Write-Host 'ERROR: Download failed. Please check the URL and your in:DOWNternet connection. Type help for more information.' -ForegroundColor Red"
+    powershell -Command "Write-Host 'ERROR: Download failed. Please check the URL and your internet connection. Type help for more information.' -ForegroundColor Red"
     echo.
     goto :MAIN
 )
@@ -564,6 +568,20 @@ REM on vérifie les updates (très important sinon parfois yt-dlp ne fonctionne 
 REM Si on est déjà passé par l'installation, on ne le refait pas automatiquement (on met à jour donc le fichier config.ini)
 REM En effet, trop de requêtes "yt-dlp -U" génèrent une erreur 403 de la part du serveur de yt-dlp
 REM ERROR: Unable to obtain version info (HTTP Error 403: rate limit exceeded); Please try again later or visit  https://github.com/yt-dlp/yt-dlp/releases/latest
+
+REM L'update ne fonctionne que en mode admin : les droits sont nécessaires pour modif les fichiers dans Program Files
+REM Vérifie si on tourne en mode administrateur via PowerShell (exit 0 = admin, exit 1 = pas admin)
+powershell -NoProfile -Command "If (([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { exit 0 } else { exit 1 }"
+if errorlevel 1 (
+    echo To update yt-dlp, this program requests administrative privileges.
+    pause
+    REM Relaunch elevated: relance ce script (avec tous ses arguments) dans une nouvelle fenêtre cmd élevée (UAC)
+    powershell -NoProfile -Command "Start-Process cmd.exe -ArgumentList '/c \"%~f0\" %*' -Verb RunAs"
+    exit /b
+)
+
+REM Si l'on arrive ici, on est déjà en admin
+
 powershell -Command "(Get-Content '%configFile%') -replace 'installChecked: false', 'installChecked: true' | Set-Content '%configFile%'"
 
 powershell -Command "Write-Host 'Checking for updates...' -ForegroundColor Green"
