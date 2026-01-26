@@ -229,10 +229,11 @@ set "configFile=%~dp0amd1.3\config.ini"
 REM Si savePathChosen est false, on demande à l'utilisateur de choisir le dossier
 REM On lit les valeurs dans le fichier config.ini
 for /f "tokens=1* delims=:" %%a in ('findstr /b "savePathChosen:" "%configFile%"') do set "savePathChosen=%%b"
-for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%configFile%"') do set "savePath=%%b"
+REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "savePath=%%a"
+
 REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
 set "savePathChosen=!savePathChosen:~1!"
-set "savePath=!savePath:~1!"
 
 REM Si savePathChosen est false, on demande à l'utilisateur s'il veut changer le dossier
 if "!savePathChosen!"=="false" goto :SAVEPATHCHOSEN_FALSE
@@ -245,8 +246,8 @@ goto :MAIN
 
 :SAVEPATHCHOSEN_FALSE
     set "AAconfigFile=%~dp0amd1.3\config.ini"
-    for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%AAconfigFile%"') do set "AAsavePath=%%b"
-    set "AAsavePath=!AAsavePath:~1!"
+
+    for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%AAconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "AAsavePath=%%a"
 
     echo Current backup folder is: !AAsavePath!
     echo Do you want to change it? (y/n^)
@@ -293,8 +294,8 @@ goto :MAIN
     )
 
     if not defined BBnewSavePath (
-        for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%BBconfigFile%"') do set "BBBsavePath=%%b"
-        set "BBBsavePath=!BBBsavePath:~1!" 
+        for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%BBconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "BBBsavePath=%%a"
+        
 
         powershell -Command "Write-Host 'No folder selected. Keeping current backup folder: !BBBsavePath!' -ForegroundColor Yellow"
         echo Please note: you can still change it typing the command 'saveto'.
@@ -315,8 +316,7 @@ goto :MAIN
 :KEEP_SAVEPATH
     set "CCconfigFile=%~dp0amd1.3\config.ini"
 
-        for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%CCconfigFile%"') do set "CCsavePath=%%b"
-        set "CCsavePath=!CCsavePath:~1!" 
+        for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%CCconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "CCsavePath=%%a"
         powershell -Command "Write-Host 'Keeping current backup folder: !CCsavePath!' -ForegroundColor Yellow"
         REM si la commande ne trouve pas "savePathChosen: false", c'est qu'on a déjà choisi un dossier avant. N'écrit donc rien.
         powershell -Command "(Get-Content '%CCconfigFile%') -replace 'savePathChosen: false', 'savePathChosen: true' | Set-Content '%CCconfigFile%'"
@@ -419,8 +419,7 @@ echo - The default saving folder is "C:\Users\%USERNAME%\Music".
 REM On affiche le dossier de sauvegarde actuel
 set "DDconfigFile=%~dp0amd1.3\config.ini"
 
-for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%DDconfigFile%"') do set "DDsavePath=%%b"
-set "DDsavePath=!DDsavePath:~1!" 
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%DDconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "DDsavePath=%%a"
 echo - The downloaded files will be saved in !DDsavePath!
 echo.
 powershell -Command "Write-Host '### INFORMATION ABOUT SAVE FORMATS ###' -ForegroundColor Cyan"
@@ -514,15 +513,15 @@ REM on télécharge en format MP3, tout en renommant le fichier avec le titre de
 REM Vérifie que le dossier de sauvegarde existe
 
 set "configFile=%~dp0amd1.3\config.ini"
-for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%configFile%"') do (set "ActualsavePath=%%b")
-REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
-set "ActualsavePath=!ActualsavePath:~1!"
+REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "ActualsavePath=%%a"
 
-if not exist "!ActualsavePath!" (
+REM Vérification via PowerShell pour gérer correctement les caractères spéciaux
+powershell -NoProfile -Command "if (-not (Test-Path -LiteralPath '!ActualsavePath!')) { exit 1 } else { exit 0 }"
+if errorlevel 1 (
     powershell -Command "Write-Host 'backup folder \"!ActualsavePath!\" does not exist. Select a new one.' -ForegroundColor Red"
     echo.
     goto :SAVEPATHCHOSEN_FALSE
-
 )
 
 powershell -Command "Write-Host 'Downloading audio(s)...' -ForegroundColor Yellow"
@@ -546,15 +545,15 @@ goto :MAIN
 REM Vérifie que le dossier de sauvegarde existe
 
 set "configFile=%~dp0amd1.3\config.ini"
-for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%configFile%"') do (set "ActualsavePath=%%b")
-REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
-set "ActualsavePath=!ActualsavePath:~1!"
+REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "ActualsavePath=%%a"
 
-if not exist "!ActualsavePath!" (
+REM Vérification via PowerShell pour gérer correctement les caractères spéciaux
+powershell -NoProfile -Command "if (-not (Test-Path -LiteralPath '!ActualsavePath!')) { exit 1 } else { exit 0 }"
+if errorlevel 1 (
     powershell -Command "Write-Host 'backup folder \"!ActualsavePath!\" does not exist. Select a new one.' -ForegroundColor Red"
     echo.
     goto :SAVEPATHCHOSEN_FALSE
-
 )
 
 powershell -Command "Write-Host 'Downloading video(s)...' -ForegroundColor Yellow"
@@ -608,9 +607,9 @@ REM Vérifie que le dossier de sauvegarde existe
 setlocal
 
 set "configFile=%~dp0amd1.3\config.ini"
-for /f "tokens=1* delims=:" %%a in ('findstr /b "savePath:" "%configFile%"') do set "ActualsavePath=%%b"
-REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
-set "ActualsavePath=!ActualsavePath:~1!"
+REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "ActualsavePath=%%a"
+
 if not exist "!ActualsavePath!" exit
 
 start "" "!ActualsavePath!"
