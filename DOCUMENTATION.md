@@ -22,7 +22,7 @@ Need to (re)download Auto Medias Downloader? Get the latest version here:
 
 ## HOW CAN I RUN THE PROGRAM
 
-To run this program, double-click on the **`Auto-Medias-downloader-v1.3.exe`** file.
+To run this program, double-click on the **`Auto-Medias-downloader-v1.4.exe`** file.
 The first time you open it, it will ask you to install yt-dlp and all necessary components. After processing installation, everything will be set up!
 
 ## HELP

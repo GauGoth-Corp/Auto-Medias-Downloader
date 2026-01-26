@@ -43,16 +43,16 @@ powershell -Command "Write-Host '[INFO] To switch between audio and video mode, 
 echo.
 
 REM Vérifie que la license a été acceptée. Si non, on demande de l'accepter.
-REM Crée le dossier amd1.3 s'il n'existe pas
-if not exist "%~dp0amd1.3" (
-    mkdir "%~dp0amd1.3"
+REM Crée le dossier amd1.4 s'il n'existe pas
+if not exist "%~dp0amd1.4" (
+    mkdir "%~dp0amd1.4"
 )
 REM Crée le dossier sources s'il n'existe pas
-if not exist "%~dp0amd1.3\sources" (
-    mkdir "%~dp0amd1.3\sources"
+if not exist "%~dp0amd1.4\sources" (
+    mkdir "%~dp0amd1.4\sources"
 )
 REM Crée le fichier config.ini s'il n'existe pas, avec les valeurs par défaut (en UTF-8)
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 if not exist "%configFile%" (
     powershell -NoProfile -Command "$content = @('savePathChosen: false', 'savePath: C:\Users\%USERNAME%\Music', 'installChecked: false', 'mediaType: audio', 'licenseAccepted: false'); $content | Out-File -FilePath '%configFile%' -Encoding UTF8"
 )
@@ -127,8 +127,8 @@ REM echo Running with administrative privileges.
         )
     )
 
-    if not exist "%~dp0amd1.3\sources\yt-dlp.exe" (
-        powershell -Command "Write-Host 'ERROR: yt-dlp.exe is missing in the script directory. Please place it in the folder amd1.3\sources. If needed, you can still download the software manually: type help.' -ForegroundColor Red"
+    if not exist "%~dp0amd1.4\sources\yt-dlp.exe" (
+        powershell -Command "Write-Host 'ERROR: yt-dlp.exe is missing in the script directory. Please place it in the folder amd1.4\sources. If needed, you can still download the software manually: type help.' -ForegroundColor Red"
         echo.
         goto :INSTALL
 
@@ -137,15 +137,15 @@ REM echo Running with administrative privileges.
     REM Copie les fichiers nécessaires
     if not exist "%folder%\yt-dlp.exe" (
         echo Copying yt-dlp to %folder%...
-        copy "%~dp0amd1.3\sources\yt-dlp.exe" "%folder%\" >nul || (
+        copy "%~dp0amd1.4\sources\yt-dlp.exe" "%folder%\" >nul || (
             powershell -Command "Write-Host 'ERROR: Unable to copy yt-dlp.exe to %folder%. Please run this program as Administrator.' -ForegroundColor Red"
             echo.
             goto :INSTALL
         )
     )
 
-    if not exist "%~dp0amd1.3\sources\ffmpeg.exe" (
-        powershell -Command "Write-Host 'ERROR: ffmpeg.exe is missing in the script directory. Please place it in the folder amd1.3\sources. If needed, you can still download the software manually: type help.' -ForegroundColor Red"
+    if not exist "%~dp0amd1.4\sources\ffmpeg.exe" (
+        powershell -Command "Write-Host 'ERROR: ffmpeg.exe is missing in the script directory. Please place it in the folder amd1.4\sources. If needed, you can still download the software manually: type help.' -ForegroundColor Red"
         echo.
         goto :INSTALL
 
@@ -153,7 +153,7 @@ REM echo Running with administrative privileges.
     
     if not exist "%folder%\ffmpeg.exe" (
         echo Copying ffmpeg to %folder%...
-        copy "%~dp0amd1.3\sources\ffmpeg.exe" "%folder%\" >nul || (
+        copy "%~dp0amd1.4\sources\ffmpeg.exe" "%folder%\" >nul || (
             powershell -Command "Write-Host 'ERROR: Unable to copy ffmpeg.exe to %folder%. Please run this program as Administrator.' -ForegroundColor Red"
             echo.
             goto :INSTALL
@@ -176,11 +176,11 @@ REM echo Running with administrative privileges.
     set "shortcutPath=%USERPROFILE%\Desktop\Auto Medias Downloader.lnk"
     if not exist "%shortcutPath%" (
         echo Creating shortcut on Desktop...
-        powershell -NoProfile -Command "$s=(New-Object -COM WScript.Shell).CreateShortcut('%shortcutPath%');$s.TargetPath='%~f0';$s.WorkingDirectory='%~dp0';$s.WindowStyle=1;$s.IconLocation='%~dp0amd1.3\sources\amd-icon.ico';$s.Save()"
+        powershell -NoProfile -Command "$s=(New-Object -COM WScript.Shell).CreateShortcut('%shortcutPath%');$s.TargetPath='%~f0';$s.WorkingDirectory='%~dp0';$s.WindowStyle=1;$s.IconLocation='%~dp0amd1.4\sources\amd-icon.ico';$s.Save()"
     )
 
     REM réecriture du fichier config.ini avec les valeurs par défaut (en UTF-8)
-    set "configFile=%~dp0amd1.3\config.ini"
+    set "configFile=%~dp0amd1.4\config.ini"
     if exist "%configFile%" (
         del "%configFile%" >nul 2>&1
     )
@@ -213,7 +213,7 @@ REM Par défaut, c'est "C:\Users\%USERNAME%\Music"
 REM Les valeurs possibles dans le fichier config.ini sont:
 REM savePathChosen: true/false
 REM savePath: C:\Users\%USERNAME%\Music (ou autre dossier choisi par l'utilisateur)
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 
 REM Si savePathChosen est false, on demande à l'utilisateur de choisir le dossier
 REM On lit les valeurs dans le fichier config.ini via PowerShell pour gérer UTF-8
@@ -233,7 +233,7 @@ echo.
 goto :MAIN
 
 :SAVEPATHCHOSEN_FALSE
-    set "AAconfigFile=%~dp0amd1.3\config.ini"
+    set "AAconfigFile=%~dp0amd1.4\config.ini"
 
     for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%AAconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "AAsavePath=%%a"
 
@@ -273,7 +273,7 @@ goto :MAIN
         set "BBnewSavePath=%%i"
     )
 
-    set "BBconfigFile=%~dp0amd1.3\config.ini"
+    set "BBconfigFile=%~dp0amd1.4\config.ini"
 
     REM Nettoyage (évite que la variable contienne juste un espace)
     if defined BBnewSavePath (
@@ -302,7 +302,7 @@ goto :MAIN
     goto :MAIN
 
 :KEEP_SAVEPATH
-    set "CCconfigFile=%~dp0amd1.3\config.ini"
+    set "CCconfigFile=%~dp0amd1.4\config.ini"
 
         for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%CCconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "CCsavePath=%%a"
         powershell -Command "Write-Host 'Keeping current backup folder: !CCsavePath!' -ForegroundColor Yellow"
@@ -313,7 +313,7 @@ goto :MAIN
 
 REM Boucle infinie jusqu'à ce que l'utilisateur tape "exit"
 :MAIN
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 REM On lit les valeurs dans le fichier config.ini via PowerShell pour gérer UTF-8
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^installChecked:' }) -replace '^installChecked:\s*', ''"`) do set "installChecked=%%a"
 
@@ -405,7 +405,7 @@ echo.
 powershell -Command "Write-Host '- To change the saving folder path, type ""saveto""".' -ForegroundColor Yellow"
 echo - The default saving folder is "C:\Users\%USERNAME%\Music".
 REM On affiche le dossier de sauvegarde actuel
-set "DDconfigFile=%~dp0amd1.3\config.ini"
+set "DDconfigFile=%~dp0amd1.4\config.ini"
 
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%DDconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "DDsavePath=%%a"
 echo - The downloaded files will be saved in !DDsavePath!
@@ -457,7 +457,7 @@ echo.
 goto :MAIN
 
 :SET_AUDIO
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 REM Met à jour le fichier config.ini
 powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'mediaType: .*', 'mediaType: audio' | Set-Content '%configFile%' -Encoding UTF8"
 powershell -Command "Write-Host 'Switched to audio mode. To switch back to video mode, type ""v""" or """video""".' -ForegroundColor Green"
@@ -465,7 +465,7 @@ echo.
 goto :MAIN
 
 :SET_VIDEO
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 REM Met à jour le fichier config.ini
 powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'mediaType: .*', 'mediaType: video' | Set-Content '%configFile%' -Encoding UTF8"
 powershell -Command "Write-Host 'Switched to video mode. To switch back to audio mode, type ""a""" or """audio""".' -ForegroundColor Green"
@@ -474,7 +474,7 @@ goto :MAIN
 
 
 :DOWNLOAD
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^mediaType:' }) -replace '^mediaType:\s*', ''"`) do set "ActualmediaType=%%a"
 
 REM Supprime tout ce qui suit le premier "&" dans l'URL (pour éviter les conflits avec les paramètres de playlist)
@@ -499,7 +499,7 @@ REM on télécharge en format MP3, tout en renommant le fichier avec le titre de
 :DOWNLOAD_AUDIO
 REM Vérifie que le dossier de sauvegarde existe
 
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "ActualsavePath=%%a"
 
@@ -531,7 +531,7 @@ goto :MAIN
 :DOWNLOAD_VIDEO
 REM Vérifie que le dossier de sauvegarde existe
 
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "ActualsavePath=%%a"
 
@@ -593,7 +593,7 @@ REM pour exit
 REM Vérifie que le dossier de sauvegarde existe
 setlocal
 
-set "configFile=%~dp0amd1.3\config.ini"
+set "configFile=%~dp0amd1.4\config.ini"
 REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "ActualsavePath=%%a"
 
@@ -644,7 +644,7 @@ REM pour afficher la license
 
 :LICENSE_YES
     set "toAccept=false"
-    set "configFile=%~dp0amd1.3\config.ini"
+    set "configFile=%~dp0amd1.4\config.ini"
     REM Met à jour le fichier config.ini
     powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'licenseAccepted: false', 'licenseAccepted: true' | Set-Content '%configFile%' -Encoding UTF8"
     powershell -Command "Write-Host 'Thank you for accepting the license terms and conditions. You can now use Auto Medias Downloader.' -ForegroundColor Green"
@@ -735,16 +735,16 @@ goto :UNINSTALL
     start "" "http://gaugoth.corp.free.fr/en/credits/contact/?subject=Uninstallation%%20of%%20Auto%%20Medias%%20Downloader.%%20I%%20just%%20uninstalled%%20Auto%%20Medias%%20Downloader.%%20I%%20would%%20like%%20to%%20give%%20you%%20the%%20following%%20feedback:"
 
     REM Suppression du dossier Auto-Medias-Downloader et de son contenu (obligé de le faire à la fin, car sinon le script s'arrête quand le script lui-même est supprimé)
-    REM Le script est maintenant dans Auto-Medias-Downloader-v1.3/, on doit supprimer ce dossier entier
+    REM Le script est maintenant dans Auto-Medias-Downloader-v1.4/, on doit supprimer ce dossier entier
     
-    REM Récupère le chemin du dossier à supprimer (Auto-Medias-Downloader-v1.3)
+    REM Récupère le chemin du dossier à supprimer (Auto-Medias-Downloader-v1.4)
     set "folder=%~dp0"
     REM Supprime le dernier \ si présent
     if "%folder:~-1%"=="\" set "folder=%folder:~0,-1%"
 
-    REM Se positionne dans le dossier parent (Batch) pour pouvoir supprimer Auto-Medias-Downloader-v1.3
+    REM Se positionne dans le dossier parent (Batch) pour pouvoir supprimer Auto-Medias-Downloader-v1.4
     cd /d "%folder%\.."
-    REM Supprime uniquement le dossier Auto-Medias-Downloader-v1.3
+    REM Supprime uniquement le dossier Auto-Medias-Downloader-v1.4
     rd /s /q "%folder%" >nul 2>&1
     REM Si le dossier n'a pas pu être supprimé, on affiche un message
     if exist "%folder%" (
