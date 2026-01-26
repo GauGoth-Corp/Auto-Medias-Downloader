@@ -216,21 +216,17 @@ REM savePath: C:\Users\%USERNAME%\Music (ou autre dossier choisi par l'utilisate
 set "configFile=%~dp0amd1.3\config.ini"
 
 REM Si savePathChosen est false, on demande à l'utilisateur de choisir le dossier
-REM On lit les valeurs dans le fichier config.ini
-for /f "tokens=1* delims=:" %%a in ('findstr /b "savePathChosen:" "%configFile%"') do set "savePathChosen=%%b"
-set "savePathChosen=!savePathChosen!"
+REM On lit les valeurs dans le fichier config.ini via PowerShell pour gérer UTF-8
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePathChosen:' }) -replace '^savePathChosen:\s*', ''"`) do set "savePathChosen=%%a"
 REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "savePath=%%a"
-
-REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
-set "savePathChosen=!savePathChosen:~1!"
 
 REM Si savePathChosen est false, on demande à l'utilisateur s'il veut changer le dossier
 if "!savePathChosen!"=="false" goto :SAVEPATHCHOSEN_FALSE
 if "!savePathChosen!"=="true" goto :MAIN
 powershell -Command "Write-Host 'Invalid value for savePathChosen in config.ini. It should be true or false. Please modify the config file or consider re-installing the program. Type help for more information.' -ForegroundColor Red"
 echo Here is the current content of config.ini:
-echo %savePathChosen%
+echo Current savePathChosen: !savePathChosen!
 echo.
 type "%configFile%"
 echo.
@@ -318,8 +314,9 @@ goto :MAIN
 REM Boucle infinie jusqu'à ce que l'utilisateur tape "exit"
 :MAIN
 set "configFile=%~dp0amd1.3\config.ini"
-REM On lit les valeurs dans le fichier config.ini
-for /f "tokens=1* delims=:" %%a in ('findstr /b "installChecked:" "%configFile%"') do set "installChecked=%%b"
+REM On lit les valeurs dans le fichier config.ini via PowerShell pour gérer UTF-8
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^installChecked:' }) -replace '^installChecked:\s*', ''"`) do set "installChecked=%%a"
+
 REM Supprime les espaces au début (car il y a un espace après les deux points dans le fichier ini)
 set "installChecked=!installChecked:~1!"
 
@@ -478,8 +475,7 @@ goto :MAIN
 
 :DOWNLOAD
 set "configFile=%~dp0amd1.3\config.ini"
-for /f "tokens=1* delims=:" %%a in ('findstr /b "mediaType:" "%configFile%"') do (set "ActualmediaType=%%b")
-set "ActualmediaType=!ActualmediaType:~1!"
+for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^mediaType:' }) -replace '^mediaType:\s*', ''"`) do set "ActualmediaType=%%a"
 
 REM Supprime tout ce qui suit le premier "&" dans l'URL (pour éviter les conflits avec les paramètres de playlist)
 for /f "tokens=1 delims=&" %%a in ("%commandAsIs%") do set "commandAsIs=%%a"
