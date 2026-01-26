@@ -51,14 +51,10 @@ REM Crée le dossier sources s'il n'existe pas
 if not exist "%~dp0amd1.3\sources" (
     mkdir "%~dp0amd1.3\sources"
 )
-REM Crée le fichier config.ini s'il n'existe pas, avec les valeurs par défaut
+REM Crée le fichier config.ini s'il n'existe pas, avec les valeurs par défaut (en UTF-8)
 set "configFile=%~dp0amd1.3\config.ini"
 if not exist "%configFile%" (
-    echo savePathChosen: false>"%configFile%"
-    echo savePath: C:\Users\%USERNAME%\Music>>"%configFile%"
-    echo installChecked: false>>"%configFile%"
-    echo mediaType: audio>>"%configFile%"
-    echo licenseAccepted: false>>"%configFile%"
+    powershell -NoProfile -Command "$content = @('savePathChosen: false', 'savePath: C:\Users\%USERNAME%\Music', 'installChecked: false', 'mediaType: audio', 'licenseAccepted: false'); $content | Out-File -FilePath '%configFile%' -Encoding UTF8"
 )
 for /f "tokens=1* delims=:" %%a in ('findstr /b "licenseAccepted:" "%configFile%"') do (set "licenseAccepted=%%b")
 set "licenseAccepted=!licenseAccepted:~1!"
@@ -92,7 +88,7 @@ if not defined installChoice (
 ) else if "%installChoice%"=="" (
     set "installChoice="
 ) else (
-    for /f "delims=" %%a in ('echo %installChoice%^| powershell -Command "$input.Trim().ToLower()"') do set "installChoice=%%a"
+    for /f "delims=" %%a in ('echo %installChoice%^| powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $input.Trim().ToLower()"') do set "installChoice=%%a"
 )
 
 REM Redirection selon la commande
@@ -183,19 +179,12 @@ REM echo Running with administrative privileges.
         powershell -NoProfile -Command "$s=(New-Object -COM WScript.Shell).CreateShortcut('%shortcutPath%');$s.TargetPath='%~f0';$s.WorkingDirectory='%~dp0';$s.WindowStyle=1;$s.IconLocation='%~dp0amd1.3\sources\amd-icon.ico';$s.Save()"
     )
 
-    REM réecriture du fichier config.ini avec les valeurs par défaut
+    REM réecriture du fichier config.ini avec les valeurs par défaut (en UTF-8)
     set "configFile=%~dp0amd1.3\config.ini"
     if exist "%configFile%" (
         del "%configFile%" >nul 2>&1
     )
-    echo savePathChosen: false>"%configFile%"
-    echo savePath: C:\Users\%USERNAME%\Music>>"%configFile%"
-    echo installChecked: false>>"%configFile%"
-    echo mediaType: audio>>"%configFile%"
-    REM On considère que l'utilisateur a accepté la license en installant le programme (on peut pas installer sans accepter la license)
-    REM Sinon on demanderait deux fois l'acceptation de la license, ce qui serait bête.
-    echo licenseAccepted: true>>"%configFile%"
-    echo.>>"%configFile%"
+    powershell -NoProfile -Command "$content = @('savePathChosen: false', 'savePath: C:\Users\%USERNAME%\Music', 'installChecked: false', 'mediaType: audio', 'licenseAccepted: true'); $content | Out-File -FilePath '%configFile%' -Encoding UTF8"
     echo Configuration file created at %configFile%.
     echo.
     REM Fin de l'installation
@@ -229,6 +218,7 @@ set "configFile=%~dp0amd1.3\config.ini"
 REM Si savePathChosen est false, on demande à l'utilisateur de choisir le dossier
 REM On lit les valeurs dans le fichier config.ini
 for /f "tokens=1* delims=:" %%a in ('findstr /b "savePathChosen:" "%configFile%"') do set "savePathChosen=%%b"
+set "savePathChosen=!savePathChosen!"
 REM Lecture du savePath via PowerShell pour gérer correctement les caractères spéciaux
 for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%configFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "savePath=%%a"
 
@@ -240,6 +230,8 @@ if "!savePathChosen!"=="false" goto :SAVEPATHCHOSEN_FALSE
 if "!savePathChosen!"=="true" goto :MAIN
 powershell -Command "Write-Host 'Invalid value for savePathChosen in config.ini. It should be true or false. Please modify the config file or consider re-installing the program. Type help for more information.' -ForegroundColor Red"
 echo Here is the current content of config.ini:
+echo %savePathChosen%
+echo.
 type "%configFile%"
 echo.
 goto :MAIN
@@ -259,7 +251,7 @@ goto :MAIN
     ) else if "%changePathChoice%"=="" (
         set "changePathChoice="
     ) else (
-        for /f "delims=" %%a in ('echo %changePathChoice%^| powershell -Command "$input.Trim().ToLower()"') do set "changePathChoice=%%a"
+        for /f "delims=" %%a in ('echo %changePathChoice%^| powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $input.Trim().ToLower()"') do set "changePathChoice=%%a"
     )
 
     if "%changePathChoice%"=="y" goto :CHANGE_SAVEPATH
@@ -281,7 +273,7 @@ goto :MAIN
     REM ATTENTION : pour récupérer newSavePath, on doit l'écrire entre "!" après l'avoir définie, car on est en delayed expansion
     REM Sinon, elle sera vide car définie dans une boucle for
     set "BBnewSavePath="
-    for /f "usebackq tokens=* delims=" %%i in (`powershell -STA -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.FolderBrowserDialog; $f.Description = 'Choose a backup folder'; if ($f.ShowDialog() -eq 'OK') { [Console]::WriteLine($f.SelectedPath) }"`) do (
+    for /f "usebackq tokens=* delims=" %%i in (`powershell -STA -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.FolderBrowserDialog; $f.Description = 'Choose a backup folder'; if ($f.ShowDialog() -eq 'OK') { [Console]::WriteLine($f.SelectedPath) }"`) do (
         set "BBnewSavePath=%%i"
     )
 
@@ -304,10 +296,10 @@ goto :MAIN
     )
 
 
-    REM Met à jour le fichier config.ini
-    powershell -Command "(Get-Content '%BBconfigFile%') -replace 'savePathChosen: false', 'savePathChosen: true' | Set-Content '%BBconfigFile%'"
+    REM Met à jour le fichier config.ini (en UTF-8)
+    powershell -Command "(Get-Content '%BBconfigFile%' -Encoding UTF8) -replace 'savePathChosen: false', 'savePathChosen: true' | Set-Content '%BBconfigFile%' -Encoding UTF8"
     
-    powershell -Command "(Get-Content '%BBconfigFile%') -replace 'savePath: .*', 'savePath: !BBsavePath!' | Set-Content '%BBconfigFile%'"
+    powershell -Command "(Get-Content '%BBconfigFile%' -Encoding UTF8) -replace 'savePath: .*', 'savePath: !BBsavePath!' | Set-Content '%BBconfigFile%' -Encoding UTF8"
     powershell -Command "Write-Host 'backup folder updated to: !BBsavePath!' -ForegroundColor Green"
     echo.
 
@@ -319,7 +311,7 @@ goto :MAIN
         for /f "usebackq delims=" %%a in (`powershell -NoProfile -Command "(Get-Content '%CCconfigFile%' -Encoding UTF8 | Where-Object { $_ -match '^savePath:' }) -replace '^savePath:\s*', ''"`) do set "CCsavePath=%%a"
         powershell -Command "Write-Host 'Keeping current backup folder: !CCsavePath!' -ForegroundColor Yellow"
         REM si la commande ne trouve pas "savePathChosen: false", c'est qu'on a déjà choisi un dossier avant. N'écrit donc rien.
-        powershell -Command "(Get-Content '%CCconfigFile%') -replace 'savePathChosen: false', 'savePathChosen: true' | Set-Content '%CCconfigFile%'"
+        powershell -Command "(Get-Content '%CCconfigFile%' -Encoding UTF8) -replace 'savePathChosen: false', 'savePathChosen: true' | Set-Content '%CCconfigFile%' -Encoding UTF8"
         echo.
         goto :MAIN
 
@@ -365,9 +357,8 @@ if not defined commandAsIs (
 ) else if "!commandAsIs!"=="" (
     set "command="
 ) else (
-    REM Conversion en minuscules via PowerShell avec nettoyage des espaces
-    REM On passe directement la variable à PowerShell pour éviter que le & soit interprété comme séparateur de commandes
-    for /f "delims=" %%a in ('powershell -Command "'!commandAsIs!'.Trim().ToLower()"') do set "command=%%a"
+    rem conversion de la commande utilisateur en minuscules (assurer UTF-8)
+    for /f "delims=" %%a in ('powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; '!commandAsIs!'.Trim().ToLower()"') do set "command=%%a"
 )
 
 REM Redirection selon la commande
@@ -471,7 +462,7 @@ goto :MAIN
 :SET_AUDIO
 set "configFile=%~dp0amd1.3\config.ini"
 REM Met à jour le fichier config.ini
-powershell -Command "(Get-Content '%configFile%') -replace 'mediaType: .*', 'mediaType: audio' | Set-Content '%configFile%'"
+powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'mediaType: .*', 'mediaType: audio' | Set-Content '%configFile%' -Encoding UTF8"
 powershell -Command "Write-Host 'Switched to audio mode. To switch back to video mode, type ""v""" or """video""".' -ForegroundColor Green"
 echo.
 goto :MAIN
@@ -479,7 +470,7 @@ goto :MAIN
 :SET_VIDEO
 set "configFile=%~dp0amd1.3\config.ini"
 REM Met à jour le fichier config.ini
-powershell -Command "(Get-Content '%configFile%') -replace 'mediaType: .*', 'mediaType: video' | Set-Content '%configFile%'"
+powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'mediaType: .*', 'mediaType: video' | Set-Content '%configFile%' -Encoding UTF8"
 powershell -Command "Write-Host 'Switched to video mode. To switch back to audio mode, type ""a""" or """audio""".' -ForegroundColor Green"
 echo.
 goto :MAIN
@@ -587,7 +578,7 @@ if errorlevel 1 (
 
 REM Si l'on arrive ici, on est déjà en admin
 
-powershell -Command "(Get-Content '%configFile%') -replace 'installChecked: false', 'installChecked: true' | Set-Content '%configFile%'"
+powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'installChecked: false', 'installChecked: true' | Set-Content '%configFile%' -Encoding UTF8"
 
 powershell -Command "Write-Host 'Checking for updates...' -ForegroundColor Green"
 yt-dlp -U
@@ -644,7 +635,7 @@ REM pour afficher la license
     ) else if "%licenseChoice%"=="" (
         set "licenseChoice="
     ) else (
-        for /f "delims=" %%a in ('echo %licenseChoice%^| powershell -Command "$input.Trim().ToLower()"') do set "licenseChoice=%%a"
+        for /f "delims=" %%a in ('echo %licenseChoice%^| powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $input.Trim().ToLower()"') do set "licenseChoice=%%a"
     )
 
     if "!licenseChoice!"=="y" goto :LICENSE_YES
@@ -659,7 +650,7 @@ REM pour afficher la license
     set "toAccept=false"
     set "configFile=%~dp0amd1.3\config.ini"
     REM Met à jour le fichier config.ini
-    powershell -Command "(Get-Content '%configFile%') -replace 'licenseAccepted: false', 'licenseAccepted: true' | Set-Content '%configFile%'"
+    powershell -Command "(Get-Content '%configFile%' -Encoding UTF8) -replace 'licenseAccepted: false', 'licenseAccepted: true' | Set-Content '%configFile%' -Encoding UTF8"
     powershell -Command "Write-Host 'Thank you for accepting the license terms and conditions. You can now use Auto Medias Downloader.' -ForegroundColor Green"
     echo.
     goto :CHECK_INSTALL
@@ -691,7 +682,7 @@ if not defined uninstallChoice (
 ) else if "%uninstallChoice%"=="" (
     set "uninstallChoice="
 ) else (
-    for /f "delims=" %%a in ('echo %uninstallChoice%^| powershell -Command "$input.Trim().ToLower()"') do set "uninstallChoice=%%a"
+    for /f "delims=" %%a in ('echo %uninstallChoice%^| powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $input.Trim().ToLower()"') do set "uninstallChoice=%%a"
 )
 if "%uninstallChoice%"=="y" goto :UNINSTALL_YES
 if "%uninstallChoice%"=="n" goto :UNINSTALL_NO
