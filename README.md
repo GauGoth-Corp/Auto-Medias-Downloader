@@ -11,7 +11,7 @@ It uses yt-dlp, an open-source command-line software which downloads medias from
 ## Download it!
 
 **You can download the latest version of Auto Medias Downloader here: 
-[[Auto-Medias-Downloader-v1.4.zip](https://galaxielointaine.alwaysdata.net/others/Auto-Medias-Downloader-v1.4.zip)]. The installation process is automatic and included in the program.**
+[[Auto-Medias-Downloader-v1.4.zip](https://gaugoth-corp.pages-perso.free.fr/src/.share/Auto-Medias-Downloader-v1.4.1.zip)]. The installation process is automatic and included in the program.**
 
 **Looking for the full documentation? Read the DOCUMENTATION.md file:
 [[DOCUMENTATION.md](DOCUMENTATION.md)]**
