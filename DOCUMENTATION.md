@@ -85,6 +85,6 @@ and the official yt-dlp documentation: https://github.com/yt-dlp/yt-dlp#installa
 
 _Copyright © 2021-2026 GauGoth Corp. All rights reserved._
 
-Visit our website to see our projects: http://gaugoth.corp.free.fr/
+Visit our website to see our projects: https://gaugoth-corp.pages-perso.free.fr/
 
-If you have any questions or feedback, feel free to contact us. We are always happy to answer. [Contact Us](http://gaugoth.corp.free.fr/en/credits/contact/?subject=Feedback%20about%20Auto%20Medias%20Downloader).
+If you have any questions or feedback, feel free to contact us. We are always happy to answer. [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Feedback%20about%20Auto%20Medias%20Downloader).

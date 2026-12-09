@@ -6,9 +6,9 @@ namespace AutoMediasDownloader
 {
     internal static class Program
     {
-        private const string WebsiteUrl = "http://gaugoth.corp.free.fr/";
+        private const string WebsiteUrl = "https://gaugoth-corp.pages-perso.free.fr/";
         private const string GitHubRepoUrl = "https://github.com/GauGoth-Corp/Auto-Medias-Downloader";
-        private const string FeedbackUrl = "http://gaugoth.corp.free.fr/en/credits/contact/?subject=Feedback%20on%20Auto%20Medias%20Downloader%20v2.0";
+        private const string FeedbackUrl = "https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Feedback%20on%20Auto%20Medias%20Downloader%20v2.0";
 
         [STAThread]
         private static int Main(string[] args)
@@ -722,6 +722,10 @@ namespace AutoMediasDownloader
             if (feedback == "y" || feedback == "yes")
             {
                 WindowsHelper.OpenWebUrl(FeedbackUrl);
+            } else
+            {
+                Console.WriteLine("Uhh oh I still gonna open this feedback page: " + FeedbackUrl);
+                WindowsHelper.OpenWebUrl(FeedbackUrl);
             }
 
             Console.WriteLine("Goodbye!");
@@ -847,7 +851,7 @@ namespace AutoMediasDownloader
             Console.WriteLine();
             Console.WriteLine("Copyright (c) 2021-" + AppInfo.CopyrightYear + " GauGoth Corp. All rights reserved.");
             Console.WriteLine("Visit our website to see our projects: " + WebsiteUrl);
-            Console.WriteLine("If you have any questions or feedback, feel free to contact us: http://gaugoth.corp.free.fr/en/credits/contact/");
+            Console.WriteLine("If you have any questions or feedback, feel free to contact us: https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/");
             Console.WriteLine();
         }
 

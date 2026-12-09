@@ -29,8 +29,8 @@ _Copyright © 2021-2026 GauGoth Corp. All rights reserved._
 [[LICENSE.md](LICENSE.md)]**
 
 Visit our website or our GitHub profile to see our projects: 
-- [GauGoth Corp.](http://gaugoth.corp.free.fr/)
+- [GauGoth Corp.](https://gaugoth-corp.pages-perso.free.fr/)
 - [GauGoth Corp. on GitHub](https://github.com/GauGoth-Corp)
 
 ## Contact
-If you have any questions or feedback, feel free to contact us. We are always happy to answer! [Contact Us](http://gaugoth.corp.free.fr/en/credits/contact/?subject=Auto%20Medias%20Downloader%20v1.4%20question/feedback).
+If you have any questions or feedback, feel free to contact us. We are always happy to answer! [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Auto%20Medias%20Downloader%20v1.4%20question/feedback).
