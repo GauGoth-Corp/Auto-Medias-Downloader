@@ -1,7 +1,7 @@
 # Auto Medias Downloader
-<i>Version 1.4<br/>
+<i>Version 2.0<br/>
 **Documentation file**<br/>
-11/10/2025</i>
+09/12/2026</i>
 
 *********************************************************************
 
@@ -22,8 +22,8 @@ Need to (re)download Auto Medias Downloader? Get the latest version here:
 
 ## HOW CAN I RUN THE PROGRAM
 
-To run this program, double-click on the **`Auto-Medias-downloader-v1.4.exe`** file.
-The first time you open it, it will ask you to install yt-dlp and all necessary components. After processing installation, everything will be set up!
+To run this program, double-click on the **`Auto-Medias-Downloader.exe`** file.
+The first time you open it, it will guide you through accepting the license, selecting your save folder, and checking for **`yt-dlp`** updates. Everything runs in portable mode without administrator privileges.
 
 ## HELP
 
@@ -35,45 +35,46 @@ When you are in the program:
 
 - To download a music, copy its URL then press Enter (for example from YouTube) (format: https://www.youtube.com/watch?v=dQw4w9WgXcQ) or ID (format: _dQw4w9WgXcQ_)
 - To download an entire playlist, copy its URL then press Enter (format: https://www.youtube.com/playlist?list=PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t) or ID (format: _PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t_).
-- <span style="color: red;">**WARNING:**</span> to ensure you download the correct media (for example video instead of playlist), it is best to only keep the part of the URL before the "&" character.</span>
+- Full URLs (including **`&`** parameters) are preserved! For YouTube links that contain both a video and a playlist, the program will ask whether you want to download only the video or the entire playlist.
+- To batch download multiple URLs, paste or drag-and-drop the path to a **`.txt`** file containing one URL per line (or pass URLs / `.txt` paths as launch arguments).
 
+- To switch between audio and video mode, type **`a`**/**`audio`** or **`v`**/**`video`**.
+- To open the save folder without exiting, type **`open`**.
+- To change audio format, video max quality, or playlist subfolders, type **`format`** (or **`quality`**).
 - To exit the program and go to the save folder, type **`exit`**.
 - To update yt-dlp, type **`update`**.
+
 - To read the license, type **`license`**.
 - To clean the screen, type **`cls`**.
-- To (re)install this program, type **`install`**.
-- To uninstall this program and yt-dlp, type **`uninstall`**.
+- To verify/repair the portable setup, type **`install`**.
+- To remove the Desktop shortcut and local configuration, type **`uninstall`**.
 - To get help, type **`help`**.
+
+- To view current settings and `yt-dlp`/`ffmpeg` versions, type **`status`** (or **`info`**).
+- To create or remove the Desktop shortcut, type **`shortcut`**.
 
 - To change the saving folder path, type **`saveto`**.
 - The default saving folder is **`C:\Users\%USERNAME%\Music`**.
 
 ### INFORMATION ABOUT SAVE FORMATS
-- Audio mode: **`MP3`** format
-- Video mode: **`MP4`** format
-- Both formats are downloaded in the best quality possible, with metadata and cover art (if available).
+- Audio mode: **`MP3`** format by default (also supports **`M4A`**, **`FLAC`**, **`OPUS`**, and **`WAV`** via the **`format`** command)
+- Video mode: **`MP4`** format (**`Best`** quality by default; **`1080p`**, **`720p`**, **`480p`** available via **`format`**)
+- Both formats are downloaded in the best quality possible, with metadata and cover art (if available; except `WAV`).
 
 
 ## Additional information about yt-dlp
 
 ### HOW TO INSTALL yt-dlp ###
 
-This program can install yt-dlp and ffmpeg automatically for you, if you have administrative privileges.
+This program runs in **portable mode**: **`yt-dlp.exe`** and **`ffmpeg.exe`** are stored directly inside **`amd\sources\`** (included in release packages), with no administrator rights and no system `PATH` modification required.
 
 ### HOW TO INSTALL yt-dlp manually ###
 
-If you prefer to install yt-dlp manually, follow these steps:
-   1.  Download yt-dlp for Windows (latest release): https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
-   2.  Create a directory called: **`C:\Program Files\yt-dlp`**
-   3.  Put **`yt-dlp.exe`** in that directory.
-   4.  Download yt-dlp's custom ffmpeg build. Download the win64-gpl variant: https://github.com/yt-dlp/FFmpeg-Builds/wiki/Latest
-   5.  Extract the **`ffmpeg.exe`** file from the zip to **`C:\Program Files\yt-dlp`**. The other files in the ZIP are not needed.
-   6.  Click START (Windows logo) button > type "envir" > Click "Edit the system environment variables"
-   7.  Click ENVIRONMENT VARIABLES (button at bottom right)
-   8.  Double click PATH in the top white section
-   9.  In the window that opens up, add this line: **`C:\Program Files\yt-dlp`**
-   10. Click OK, OK, OK (close all 3 windows)
-   11. yt-dlp is now installed.
+If you build from source or prefer to place the tools yourself, follow these steps:
+   1. Download yt-dlp for Windows (latest release): https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
+   2. Download yt-dlp's custom ffmpeg build (win64-gpl variant): https://github.com/yt-dlp/FFmpeg-Builds/wiki/Latest
+   3. Extract **`ffmpeg.exe`** from the archive's `bin\` folder.
+   4. Place both **`yt-dlp.exe`** and **`ffmpeg.exe`** inside **`amd\sources\`** (next to `amd-icon.ico`), or anywhere in your system `PATH`.
 
 ## NOTE:
 
@@ -82,8 +83,8 @@ and the official yt-dlp documentation: https://github.com/yt-dlp/yt-dlp#installa
 
 ------------------------------------------------------------------
 
-_Copyright © 2025-2026 GauGoth Corp. All rights reserved._
+_Copyright © 2021-2026 GauGoth Corp. All rights reserved._
 
-Visit our website to see our projects: http://gaugoth.corp.free.fr/
+Visit our website to see our projects: https://gaugoth-corp.pages-perso.free.fr/
 
-If you have any questions or feedback, feel free to contact us. We are always happy to answer. [Contact Us](http://gaugoth.corp.free.fr/en/credits/contact/?subject=Feedback%20about%20Auto%20Medias%20Downloader).
+If you have any questions or feedback, feel free to contact us. We are always happy to answer. [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Feedback%20about%20Auto%20Medias%20Downloader).
