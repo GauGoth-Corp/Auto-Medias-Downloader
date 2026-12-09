@@ -11,7 +11,7 @@ It uses yt-dlp, an open-source command-line software which downloads medias from
 ## Download it!
 
 **You can download the latest version of Auto Medias Downloader here (1st zip file listed): 
-[[Auto-Medias-Downloader - latest release](https://github.com/GauGoth-Corp/Auto-Medias-Downloader/releases/latest)]. The program runs natively on Windows 10/11 in portable mode — extract the archive and launch Auto-Medias-Downloader.exe (no installation or administrator rights required).**
+[[Auto-Medias-Downloader - latest release](https://github.com/GauGoth-Corp/Auto-Medias-Downloader/releases/latest)]. The program runs natively on Windows 10/11 in portable mode - extract the archive and launch Auto-Medias-Downloader.exe (no installation or administrator rights required).**
 
 **Looking for the full documentation? Read the DOCUMENTATION.md file:
 [[DOCUMENTATION.md](DOCUMENTATION.md)]**
