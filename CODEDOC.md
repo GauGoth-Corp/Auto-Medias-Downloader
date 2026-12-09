@@ -1,4 +1,4 @@
-# CODEDOC — Architecture & Guide Technique (v2.0)
+# CODEDOC - Architecture & Guide Technique (v2.0)
 
 Ce document décrit l'organisation du code source, les choix techniques (sécurité / compatibilité antivirus), le système de versioning automatisé et le fonctionnement interne de **Auto Medias Downloader v2.0**.
 
