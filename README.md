@@ -1,4 +1,4 @@
-<img src="Auto-Medias-Downloader-v1.4/amd1.4/sources/amd-icon.png" alt="GauGoth Corp. Logo" width="100"/>
+<img src="amd/sources/amd-icon.png" alt="GauGoth Corp. Logo" width="100"/>
 
 -----
 # Auto Medias Downloader v2.0
@@ -33,4 +33,4 @@ Visit our website or our GitHub profile to see our projects:
 - [GauGoth Corp. on GitHub](https://github.com/GauGoth-Corp)
 
 ## Contact
-If you have any questions or feedback, feel free to contact us. We are always happy to answer! [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Auto%20Medias%20Downloader%20v1.4%20question/feedback).
+If you have any questions or feedback, feel free to contact us. We are always happy to answer! [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Auto%20Medias%20Downloader%20v2.0%20question/feedback).
