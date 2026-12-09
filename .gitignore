@@ -1,1 +1,16 @@
-.idea/
+# Sorties de compilation
+bin/
+obj/
+dist/
+
+# Configuration personnelle de test
+amd/config.ini
+
+# Binaires tiers lourds (évite la limite 100 Mo de GitHub ; inclus dans les Releases)
+amd/sources/ffmpeg.exe
+amd/sources/yt-dlp.exe
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
