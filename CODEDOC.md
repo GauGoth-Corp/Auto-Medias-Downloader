@@ -37,6 +37,7 @@ Auto-Medias-Downloader/
         ConfigManager.cs            # Lecture/écriture UTF-8 du fichier INI standard
         DownloaderService.cs        # Résolution des outils, construction sécurisée des arguments, exécution yt-dlp
         Program.cs                  # Point d'entrée, initialisation, menus interactifs et boucle de commandes
+        StreamingResolver.cs        # Résolution sans clé API : Spotify, Deezer, Apple Music -> YouTube (+ fallbacks)
         WindowsHelper.cs            # Console couleur, dialogue dossier WinForms, raccourci COM, échappement Win32
 ```
 
@@ -102,6 +103,14 @@ Gère toute la logique métier liée aux outils externes :
   - Mode Video : sélecteur adapté à `VideoQuality` (`best`, `1080p`, `720p`, `480p`), fusion MP4, métadonnées et miniature JPG.
   - Sous-dossier playlist optionnel via `%(playlist_title,Playlist)s\%(title)s.%(ext)s`.
   - Passe `-a <fichier.txt>` en mode batch, ou `-- <URL/ID>` en mode normal.
+
+### `StreamingResolver.cs`
+Convertit des URLs Spotify, Deezer et Apple Music (morceaux, albums, playlists, liens courts) en URLs YouTube sans aucune clé API, grâce à `System.Web.Extensions` (`JavaScriptSerializer`, `MaxJsonLength = 32 Mo`) :
+- **Extraction métadonnées :**
+  - *Spotify* : embed public (`__NEXT_DATA__`) -> fallback `oEmbed` / OpenGraph -> fallback Odesli (`api.song.link`).
+  - *Deezer* : API publique officielle sans clé (`api.deezer.com`) avec pagination complète -> fallback Odesli.
+  - *Apple Music* : API officielle `itunes.apple.com/lookup` (tracks & albums) + parsing `serialized-server-data` / `JSON-LD` (playlists) -> fallback Odesli.
+- **Recherche & Scoring YouTube :** YouTube InnerTube (`youtubei/v1/search`) -> fallback HTML `ytInitialData` -> fallback Odesli -> fallback `ytsearch1:` dans `yt-dlp`. Les candidats sont classés par écart de durée (±3s/10s/15s), correspondance titre/artiste sans accents, chaînes officielles et pénalité sur les remixes/covers/lives non demandés.
 
 ### `Program.cs`
 Orchestre le cycle de vie de l'application (`[STAThread] Main(string[] args)`) :

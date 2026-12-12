@@ -158,6 +158,17 @@ namespace AutoMediasDownloader
             string rawInput,
             bool? playlistChoiceOverride)
         {
+            return Download(config, ytDlpPath, ffmpegPath, rawInput, playlistChoiceOverride, null);
+        }
+
+        public static int Download(
+            AppConfig config,
+            string ytDlpPath,
+            string ffmpegPath,
+            string rawInput,
+            bool? playlistChoiceOverride,
+            string customOutputDirectory)
+        {
             List<string> args = new List<string>();
 
             // Indique explicitement à yt-dlp où trouver ffmpeg.exe sans toucher au PATH système
@@ -211,9 +222,10 @@ namespace AutoMediasDownloader
                 (playlistChoiceOverride.HasValue && playlistChoiceOverride.Value) ||
                 (!playlistChoiceOverride.HasValue && LooksLikePlaylist(rawInput)));
 
-            string outputTemplate = (isPlaylistDownload && config.PlaylistSubfolder)
-                ? Path.Combine(config.SavePath, "%(playlist_title,Playlist)s", "%(title)s.%(ext)s")
-                : Path.Combine(config.SavePath, "%(title)s.%(ext)s");
+            string baseSaveDir = string.IsNullOrEmpty(customOutputDirectory) ? config.SavePath : customOutputDirectory;
+            string outputTemplate = (isPlaylistDownload && config.PlaylistSubfolder && string.IsNullOrEmpty(customOutputDirectory))
+                ? Path.Combine(baseSaveDir, "%(playlist_title,Playlist)s", "%(title)s.%(ext)s")
+                : Path.Combine(baseSaveDir, "%(title)s.%(ext)s");
 
             args.Add("-o");
             args.Add(outputTemplate);

@@ -45,6 +45,7 @@ namespace AutoMediasDownloader
 
         public static void WriteLineColored(string text, ConsoleColor color)
         {
+            // lock allows multiple threads to write to the console without interfering with each other
             lock (ConsoleLock)
             {
                 ConsoleColor previous = Console.ForegroundColor;

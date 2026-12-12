@@ -1,7 +1,7 @@
 <img src="amd/sources/amd-icon.png" alt="GauGoth Corp. Logo" width="100"/>
 
 -----
-# Auto Medias Downloader v2.0
+# Auto Medias Downloader v2.1
 Auto Medias Downloader is a powerful medias downloading tool. You found a music or a video that you love? This tool helps you easily to download it in the best quality possible! It can even download entire playlists.
 
 **Caution: This tool is intended for personal use only. Always respect the copyright laws in your country, and policies of the websites you download from.**
@@ -33,4 +33,4 @@ Visit our website or our GitHub profile to see our projects:
 - [GauGoth Corp. on GitHub](https://github.com/GauGoth-Corp)
 
 ## Contact
-If you have any questions or feedback, feel free to contact us. We are always happy to answer! [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Auto%20Medias%20Downloader%20v2.0%20question/feedback).
+If you have any questions or feedback, feel free to contact us. We are always happy to answer! [Contact Us](https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Auto%20Medias%20Downloader%20v2.1%20question/feedback).

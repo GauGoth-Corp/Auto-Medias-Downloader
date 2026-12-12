@@ -1,11 +1,11 @@
 # Auto Medias Downloader
-<i>Version 2.0<br/>
+<i>Version 2.1<br/>
 **License file**<br/>
-09/12/2026</i>
+12/12/2026</i>
 
 *********************************************************************
 
-Thank you for downloading Auto Medias Downloader for Windows (v2.0).
+Thank you for downloading Auto Medias Downloader for Windows (v2.1).
 
 -----------------------------
 Auto Medias Downloader is a powerful medias downloading tool. You found a music or a video that you love? This tool helps you easily to download it in the best quality possible! It can even download entire playlists.
@@ -22,7 +22,7 @@ It uses yt-dlp, an open-source command-line software which downloads medias from
 
 ## License & Authorizations For Use
 
-THIS DOCUMENT AUTHORIZES YOU TO USE THE SOFTWARE AUTO MEDIAS DOWNLOADER FOR WINDOWS (v2.0).
+THIS DOCUMENT AUTHORIZES YOU TO USE THE SOFTWARE AUTO MEDIAS DOWNLOADER FOR WINDOWS (v2.1).
 
 - This program has been distributed to you by the GauGoth Corp. organization. All rights reserved. Any reproduction, duplication, or copy, complete or partial, without the agreement of GauGoth Corp. is strictly forbidden. *(The source code on GitHub remains publicly readable for verification.)*
 - Auto Medias Downloader and GauGoth Corp.'s goal is not to make money, but simply to have fun and share its creations. All GauGoth Corp. products are free of charge.
