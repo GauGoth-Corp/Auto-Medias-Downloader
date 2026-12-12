@@ -1,6 +1,6 @@
 <img src="amd/sources/amd-icon.png" alt="GauGoth Corp. Logo" width="100"/>
 
------
+----- 
 # Auto Medias Downloader v2.1
 Auto Medias Downloader is a powerful medias downloading tool. You found a music or a video that you love? This tool helps you easily to download it in the best quality possible! It can even download entire playlists.
 

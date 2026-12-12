@@ -9,6 +9,7 @@ amd/config.ini
 # Binaires tiers lourds (évite la limite 100 Mo de GitHub ; inclus dans les Releases)
 amd/sources/ffmpeg.exe
 amd/sources/yt-dlp.exe
+amd/sources/deno.exe
 
 # Visual Studio / IDE
 .vs/

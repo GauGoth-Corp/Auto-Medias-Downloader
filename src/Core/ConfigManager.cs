@@ -15,6 +15,7 @@ namespace AutoMediasDownloader
         public string VideoQuality;
         public bool PlaylistSubfolder;
         public bool InstallChecked;
+        public bool UserPathPrompted;
 
         public AppConfig()
         {
@@ -30,6 +31,7 @@ namespace AutoMediasDownloader
             VideoQuality = "best";
             PlaylistSubfolder = true;
             InstallChecked = false;
+            UserPathPrompted = false;
         }
     }
 
@@ -82,6 +84,7 @@ namespace AutoMediasDownloader
             config.SavePathChosen = ReadBool(values, "SavePathChosen", false);
             config.PlaylistSubfolder = ReadBool(values, "PlaylistSubfolder", true);
             config.InstallChecked = ReadBool(values, "InstallChecked", false);
+            config.UserPathPrompted = ReadBool(values, "UserPathPrompted", false);
 
             string savePath;
             if (values.TryGetValue("SavePath", out savePath) && !string.IsNullOrWhiteSpace(savePath))
@@ -137,6 +140,7 @@ namespace AutoMediasDownloader
             sb.AppendLine("VideoQuality=" + config.VideoQuality);
             sb.AppendLine("PlaylistSubfolder=" + (config.PlaylistSubfolder ? "true" : "false"));
             sb.AppendLine("InstallChecked=" + (config.InstallChecked ? "true" : "false"));
+            sb.AppendLine("UserPathPrompted=" + (config.UserPathPrompted ? "true" : "false"));
 
             // UTF-8 sans BOM pour compatibilité maximale avec les éditeurs INI
             File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));

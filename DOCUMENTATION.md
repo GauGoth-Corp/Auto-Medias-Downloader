@@ -23,6 +23,8 @@ Need to (re)download Auto Medias Downloader? Get the latest version here:
 ## HOW CAN I RUN THE PROGRAM
 
 To run this program, double-click on the **`Auto-Medias-Downloader.exe`** file.
+The application opens in its dedicated dark window with a top Alt menu bar (`File`, `Mode`, `Tools`, `Help`), real-time progress bar, and drag-and-drop support.
+For terminal usage or automation, use the companion **`amd.exe`** CLI (you can add it to your Windows user PATH during setup or via `Tools -> Add 'amd' CLI to User PATH`).
 The first time you open it, it will guide you through accepting the license, selecting your save folder, and checking for **`yt-dlp`** updates. Everything runs in portable mode without administrator privileges.
 
 ## HELP

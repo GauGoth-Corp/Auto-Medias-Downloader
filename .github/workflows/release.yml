@@ -1,0 +1,75 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Tag de la release (ex: v2.2.0)"
+        required: true
+        type: string
+      release_notes:
+        description: "Notes personnelles ajoutees en haut de la release (optionnel)"
+        required: false
+        default: ""
+        type: string
+      prerelease:
+        description: "Marquer comme pre-release ?"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build GUI and CLI executables
+        shell: cmd
+        run: call build.bat
+
+      - name: Bundle yt-dlp, ffmpeg and deno
+        shell: pwsh
+        run: |
+          $sourcesDir = "dist\amd\sources"
+          Invoke-WebRequest -Uri "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe" -OutFile "$sourcesDir\yt-dlp.exe"
+
+          $ffmpegZip = "$env:TEMP\ffmpeg.zip"
+          Invoke-WebRequest -Uri "https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" -OutFile $ffmpegZip
+          Expand-Archive -Path $ffmpegZip -DestinationPath "$env:TEMP\ffmpeg_extract" -Force
+          $ffmpegExe = Get-ChildItem -Path "$env:TEMP\ffmpeg_extract" -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1
+          Copy-Item $ffmpegExe.FullName -Destination "$sourcesDir\ffmpeg.exe" -Force
+
+          $denoZip = "$env:TEMP\deno.zip"
+          Invoke-WebRequest -Uri "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip" -OutFile $denoZip
+          Expand-Archive -Path $denoZip -DestinationPath $sourcesDir -Force
+
+      - name: Package Release ZIP
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION.txt | Where-Object { $_ -match "^DISPLAY_VERSION=" }) -replace "DISPLAY_VERSION=", ""
+          $zipName = "Auto-Medias-Downloader-v$ver-win64.zip"
+          Compress-Archive -Path "dist\*" -DestinationPath $zipName -Force
+          echo "ZIP_NAME=$zipName" >> $env:GITHUB_ENV
+
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag_name }}" } else { "${{ github.ref_name }}" }
+          echo "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: "Auto Medias Downloader ${{ env.RELEASE_TAG }}"
+          body: ${{ inputs.release_notes }}
+          generate_release_notes: true
+          make_latest: true
+          prerelease: ${{ inputs.prerelease == true }}
+          files: ${{ env.ZIP_NAME }}
