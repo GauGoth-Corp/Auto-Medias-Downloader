@@ -6,16 +6,16 @@ using System.Reflection;
 [assembly: AssemblyCompany("GauGoth Corp.")]
 [assembly: AssemblyProduct("Auto Medias Downloader")]
 [assembly: AssemblyCopyright("Copyright (c) 2021-2026 GauGoth Corp.")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyFileVersion("2.1.0.0")]
 
 namespace AutoMediasDownloader
 {
     internal static class AppInfo
     {
-        public const string FullVersion = "2.0.0";
-        public const string DisplayVersion = "2.0";
-        public const string ReleaseDate = "09/12/2026";
+        public const string FullVersion = "2.1.0";
+        public const string DisplayVersion = "2.1";
+        public const string ReleaseDate = "12/12/2026";
         public const string CopyrightYear = "2026";
     }
 }
