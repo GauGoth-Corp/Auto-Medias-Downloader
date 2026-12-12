@@ -1,7 +1,7 @@
 # Auto Medias Downloader
-<i>Version 2.0<br/>
+<i>Version 2.1<br/>
 **Documentation file**<br/>
-09/12/2026</i>
+12/12/2026</i>
 
 *********************************************************************
 
@@ -37,6 +37,7 @@ When you are in the program:
 - To download an entire playlist, copy its URL then press Enter (format: https://www.youtube.com/playlist?list=PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t) or ID (format: _PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t_).
 - Full URLs (including **`&`** parameters) are preserved! For YouTube links that contain both a video and a playlist, the program will ask whether you want to download only the video or the entire playlist.
 - To batch download multiple URLs, paste or drag-and-drop the path to a **`.txt`** file containing one URL per line (or pass URLs / `.txt` paths as launch arguments).
+- **Spotify / Deezer / Apple Music**: paste a track, album, or playlist URL (or short link). The software gets automatically the best matching equivalent! *(Note: we can get only the first 100 tracks of a Spotify playlist.)*
 
 - To switch between audio and video mode, type **`a`**/**`audio`** or **`v`**/**`video`**.
 - To open the save folder without exiting, type **`open`**.

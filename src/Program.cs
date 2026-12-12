@@ -8,7 +8,7 @@ namespace AutoMediasDownloader
     {
         private const string WebsiteUrl = "https://gaugoth-corp.pages-perso.free.fr/";
         private const string GitHubRepoUrl = "https://github.com/GauGoth-Corp/Auto-Medias-Downloader";
-        private const string FeedbackUrl = "https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Feedback%20on%20Auto%20Medias%20Downloader%20v2.0";
+        private const string FeedbackUrl = "https://gaugoth-corp.pages-perso.free.fr/en/credits/contact/?subject=Feedback%20on%20Auto%20Medias%20Downloader%20v2.1";
 
         [STAThread]
         private static int Main(string[] args)
@@ -297,6 +297,12 @@ namespace AutoMediasDownloader
             }
 
             bool? playlistChoice = null;
+
+            if (StreamingResolver.IsSupportedStreamingUrl(rawInput))
+            {
+                ProcessStreamingDownload(config, ytDlpPath, ffmpegPath, rawInput);
+                return;
+            }            
             if (DownloaderService.IsYouTubeWatchWithPlaylist(rawInput))
             {
                 playlistChoice = AskYouTubePlaylistChoice();
@@ -319,6 +325,129 @@ namespace AutoMediasDownloader
             string doneLabel = (config.MediaType == "video") ? "Video(s) saved to " : "Audio(s) saved to ";
             WindowsHelper.WriteLineColored(doneLabel + config.SavePath + ".", ConsoleColor.Green);
             Console.WriteLine();
+        }
+
+private static void ProcessStreamingDownload(AppConfig config, string ytDlpPath, string ffmpegPath, string rawInput)
+        {
+            WindowsHelper.WriteLineColored("Resolving streaming metadata (no API key)...", ConsoleColor.Cyan);
+
+            ResolvedCollection collection;
+            try
+            {
+                collection = StreamingResolver.ResolveStreamingInput(rawInput);
+            }
+            catch (Exception ex)
+            {
+                WindowsHelper.WriteLineColored("ERROR: " + ex.Message, ConsoleColor.Red);
+                Console.WriteLine();
+                return;
+            }
+
+            if (collection == null || collection.Tracks.Count == 0)
+            {
+                WindowsHelper.WriteLineColored("ERROR: No track could be extracted from this link.", ConsoleColor.Red);
+                Console.WriteLine();
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(collection.Notice))
+            {
+                WindowsHelper.WriteLineColored("[NOTE] " + collection.Notice, ConsoleColor.Yellow);
+            }
+
+            string targetFolder = config.SavePath;
+            if (collection.IsPlaylistOrAlbum && config.PlaylistSubfolder && !string.IsNullOrWhiteSpace(collection.CollectionTitle))
+            {
+                string safeName = SanitizeFolderName(collection.CollectionTitle);
+                if (!string.IsNullOrEmpty(safeName))
+                {
+                    targetFolder = Path.Combine(config.SavePath, safeName);
+                    try
+                    {
+                        Directory.CreateDirectory(targetFolder);
+                    }
+                    catch
+                    {
+                        targetFolder = config.SavePath;
+                    }
+                }
+            }
+
+            if (collection.IsPlaylistOrAlbum)
+            {
+                WindowsHelper.WriteLineColored(
+                    collection.PlatformName + " -> \"" + collection.CollectionTitle + "\" (" + collection.Tracks.Count + " track(s))",
+                    ConsoleColor.Green);
+            }
+
+            int successCount = 0;
+            for (int i = 0; i < collection.Tracks.Count; i++)
+            {
+                ResolvedTrack track = collection.Tracks[i];
+                string query = StreamingResolver.FormatQuery(track);
+
+                if (collection.Tracks.Count > 1)
+                {
+                    WindowsHelper.WriteLineColored(
+                        "[" + (i + 1) + "/" + collection.Tracks.Count + "] Searching YouTube for: " + query,
+                        ConsoleColor.Yellow);
+                }
+                else
+                {
+                    Console.WriteLine(collection.PlatformName + " -> " + query + (track.DurationSeconds.HasValue ? " (" + track.DurationSeconds.Value + "s)" : ""));
+                }
+
+                YouTubeCandidate match = StreamingResolver.FindBestYouTubeMatch(track);
+                string downloadTarget;
+
+                if (match != null && !string.IsNullOrEmpty(match.Url))
+                {
+                    WindowsHelper.WriteLineColored(
+                        "  Match: " + match.Title + (!string.IsNullOrEmpty(match.DurationText) ? " [" + match.DurationText + "]" : "") + " -> " + match.Url,
+                        ConsoleColor.Green);
+                    downloadTarget = match.Url;
+                }
+                else
+                {
+                    WindowsHelper.WriteLineColored(
+                        "  YouTube API search returned no candidate, falling back to yt-dlp ytsearch1...",
+                        ConsoleColor.Yellow);
+                    downloadTarget = "ytsearch1:" + query;
+                }
+
+                int code = DownloaderService.Download(config, ytDlpPath, ffmpegPath, downloadTarget, false, targetFolder);
+                if (code == 0)
+                {
+                    successCount++;
+                }
+                else
+                {
+                    WindowsHelper.WriteLineColored("  WARNING: Failed to download \"" + query + "\".", ConsoleColor.Red);
+                }
+
+                if (i + 1 < collection.Tracks.Count)
+                {
+                    System.Threading.Thread.Sleep(150);
+                }
+            }
+
+            Console.WriteLine();
+            WindowsHelper.WriteLineColored(
+                "Completed: " + successCount + "/" + collection.Tracks.Count + " track(s) saved to " + targetFolder + ".",
+                successCount > 0 ? ConsoleColor.Green : ConsoleColor.Red);
+            Console.WriteLine();
+        }
+
+        private static string SanitizeFolderName(string name)
+        {
+            char[] invalid = Path.GetInvalidFileNameChars();
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < name.Length; i++)
+            {
+                char ch = name[i];
+                sb.Append(Array.IndexOf(invalid, ch) >= 0 ? '_' : ch);
+            }
+            return sb.ToString().Trim().Trim('.');
         }
 
         private static bool AskYouTubePlaylistChoice()
@@ -803,6 +932,7 @@ namespace AutoMediasDownloader
             Console.WriteLine("- To download an entire playlist, copy its URL then press Enter (https://www.youtube.com/playlist?list=PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t) or ID (PLK2OhNxdYXeAYLV1BpNXLwlHkZXSwfG0t).");
             Console.WriteLine("- Full URLs (including '&' parameters) are now preserved! For YouTube links containing both a video and a playlist, you will be asked which one to download.");
             Console.WriteLine("- Batch download: type or drag-and-drop the path to a .txt file containing one URL per line.");
+            WindowsHelper.WriteLineColored("- Spotify / Deezer / Apple Music: paste a track, album, or playlist URL (or short link). The software gets automatically the best matching equivalent! (Note: we can get only the first 100 tracks of a Spotify playlist.)", ConsoleColor.Yellow);            
             Console.WriteLine();
             Console.WriteLine("- To exit the program and go to the save folder, type \"exit\".");
             Console.WriteLine("- To open the save folder without exiting, type \"open\".");

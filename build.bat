@@ -72,7 +72,8 @@ if exist "DOCUMENTATION.md" copy /Y "DOCUMENTATION.md" "dist\" >nul
 REM 5. Compilation propre en C# 5.0 (.NET Framework 4.8)
 "%CSC%" /nologo /optimize+ /platform:anycpu /target:exe %ICON_ARG% ^
     /out:"dist\Auto-Medias-Downloader.exe" ^
-    /r:System.dll /r:System.Core.dll /r:System.Windows.Forms.dll ^
+    /codepage:65001 ^
+    /r:System.dll /r:System.Core.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll ^
     "src\*.cs"
 
 if errorlevel 1 (
